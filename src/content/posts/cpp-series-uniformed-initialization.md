@@ -11,10 +11,10 @@ tags: ['cpp', 'c++11']
 For all the code in this series, the repository is located [here](https://github.com/KielCruey/cpp-tips) in the 'cpp-tips' directory. Look for the directory with the same name as the article's title.
 
 ## What is Uniform Initialization?
-Uniform Initialization is a new feature in C++11 that allows a different syntax to initializing variables and primitive types by using the braces {} instead of the parenthesis () (GeeksforGeeks, 2023). However, it isn't just another trivial way to initialize, it also has the mechanism to enforce safety checks.
+Uniform Initialization is a new feature in C++11 that allows a different syntax for initializing variables and primitive types by using the braces {} instead of the parenthesis () (GeeksforGeeks, 2023). However, it isn't just another trivial way to initialize, it also has the mechanism to enforce safety checks.
 
 The uniform initialization safety checking characteristics are:
-* Prevents type conversation narrowing
+* Prevents type conversion narrowing
 * Guarantees initialization
 
 ## C++ Initialization
@@ -23,7 +23,7 @@ Throughout C/C++'s history, initialization has been categorized into seven diffe
 * Copy Initialization ('= value', pass-by-value, return-by-value)
 * Aggregate Initialization ('= {args}')
 * Direct Initialization (argument list in parentheses)
-* Value Initialization (empty parents)
+* Value Initialization (empty parentheses)
 * List Initialization ('{args}' in direct-list-init, '= {args}' in copy-list-init)
 * Uniform Initialization ('{value}', {})
 
@@ -65,7 +65,7 @@ int main() {
 ![Type Narrowing](../post-pictures/cpp-tips/uniform-initialization/uniform-initialization.PNG 'Type Narrowing')
 
 ### Guarantees Initialization
-Unlike any other initialization, uniformed initialization will promise a zero or NULL ("0") if nothing is declared.
+Unlike any other initialization, uniform initialization will promise a zero or NULL ("0") if nothing is declared.
 
 Here are some examples:
 ```c++ title="Guarantees Initialization Examples"
@@ -85,7 +85,7 @@ int main() {
 As we can see from the "debugging results" figure, variable "a" happens to be initialized with an integer value of "387". C++ doesn't promise any particular value, so it could be any integer value. Additionally, variable "b" wasn't created at all, which is an issue related to C++ safety. Using the uniform initialization prevents these errors from occurring.
 
 ## Summary
-Use uniform initialization whenever possible, because initializing variables or classes with "garbage" values or completely nothing is an issue you want to avoid. Uniform initialization will throw a compiling error if something is wrong and catching it before it turns into a run-time error. Moreover, C++ has an ideology to prevent or eliminate undefined behaviors and uniform initialization supports "safe, healthy, and efficient" programming (Safe C++, 2024).
+Use uniform initialization whenever possible, because initializing variables or classes with "garbage" values or completely nothing is an issue you want to avoid. Uniform initialization will throw a compilation error if something is wrong and catching it before it turns into a runtime error. Moreover, C++ has an ideology to prevent or eliminate undefined behaviors and uniform initialization supports "safe, healthy, and efficient" programming (Safe C++, 2024).
 
 # Resources
 GeeksforGeeks. (2023, February 13). Uniform initialization in C++. GeeksforGeeks. https://www.geeksforgeeks.org/cpp/uniform-initialization-in-c/
