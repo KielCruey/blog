@@ -11,7 +11,7 @@ tags: ['cpp', 'c++98', 'c++11', 'c++17', 'cpp-check']
 For all the code in this series, the repository is located [here](https://github.com/KielCruey/cpp-tips) in the 'cpp-tips' directory. Look for the directory with the same name as the article's title.
 
 ## A Brief History of Smart Pointers
-Smart pointers were influenced by C++'s lack of garbage collection mechanism criticized by other popular languages like C#, Java, and Python. C++ responded by modernizing the language by introducing ``std::auto_ptr`` in c++98. Then in c++11, ``std::unique_ptr``, ``std::shared_ptr``, and ``std::weak_ptr`` pointers were published into the language. These smart pointers piggybacked on the ``c++98`` idea of ``std::auto_ptr``, and attempting to make smart pointers a little bit more robust.
+Smart pointers were influenced by C++'s lack of garbage collection mechanism criticized by other popular languages like C#, Java, and Python. C++ responded by modernizing the language by introducing ``std::auto_ptr`` in c++98. Then in c++11, ``std::unique_ptr``, ``std::shared_ptr``, and ``std::weak_ptr`` pointers were published into the language. These smart pointers piggybacked on the ``c++98`` idea of ``std::auto_ptr``, attempting to make smart pointers a little bit more robust.
 
 Then in``c++17``, ``std::auto_ptr`` was depreciated -- due to safety reasons -- from the language and actively discouraged by C++ standard committee. C++ prides itself for always being backwards compatible, and the C++ committee recommends substituting ``std::auto_ptr`` with ``std::unique_ptr`` for ``c++17`` and onward.
 
@@ -21,7 +21,7 @@ Before we examine smart pointers, we need to look into some supporting topic lik
 ### Static Memory
 Before we talk about smart pointers, we need to understand static memory. Unlike dynamic memory, static memory doesn't need the programmer's intervention to implement. The scope of the memory gets created and destroyed automatically on the stack.
 
-With static memory, it's all about scope. After the variable's lifetime is outside of the scope, the program will automatically free the data.
+With static memory, it's all about scope. Once the variable's lifetime is outside of the scope, the program will automatically free the data.
 
 Here's an example:
 ``` c++ title="static-memory/static-memory.cpp"
@@ -48,7 +48,7 @@ int main() {
 The program takes care of the deletion of the memory on the stack in the case of static compile-time memory. Smart pointer share this fundamental idea of scoping, not the stack, but on the heap during run-time.
 
 ### Proper Use of a Raw Pointer
-Next is raw pointers, which have been in the languages since the beginning. Unlike smart pointers, raw pointer require you to create and free memory as well as manage the lifetime of the scope. Using the ``new``/``new[]`` or ``malloc``/``calloc`` and ``delete``/``delete[]`` keywords depending on the data type and if you're using C or C++ style of memory allocation. 
+Next is raw pointers, which have been in the languages since the beginning. Unlike smart pointers, raw pointer require you to manually allocate and free memory, as well as manage the lifetime of the scope. Using the ``new``/``new[]`` or ``malloc``/``calloc`` and ``delete``/``delete[]`` keywords depending on the data type and if you're using C or C++ style of memory allocation. 
 
 Here's an example:
 ``` c++ title="raw-pointer/raw-pointer.cpp"
@@ -70,15 +70,15 @@ int main() {
 Notice that the ``delete`` keyword is used once the programmer decides when the usage of `value` isn't needed anymore. The programmer must maintain the usage of the delete keyword throughout the program or memory leaks will occur. However with smart pointers, maintaining the ``delete`` isn't necessary anymore!
 
 ## Use Cases of Smart Pointers
-Smart pointers prevents the following issues:
+Smart pointers help prevent the following issues:
 * eliminates deleting a pointer twice
 * prevents dangling pointers from occurring
 * decreases certain memory leaks
 
-Smart pointers are basically a rudimentary form of garbage collection and eases the programmer from manually managing every single part of computer memory. Smart pointers ultimately makes C++ safer to program.
+Smart pointers provide basically a rudimentary form of garbage collection and eases the programmer from manually managing every single part of computer memory. Smart pointers ultimately make C++ safer to program.
 
 ### Deleting a Pointer Twice
-Trying to delete a pointer twice, which can occur in large codes bases, will cause and error. The program expects to delete the resource, but nothing is there, the program sees this undefined behavior and crashes.
+Attempting to delete a pointer twice, which can occur in large codebases, will cause and error. The program expects to delete the resource, but nothing is there, the program sees this undefined behavior and crashes.
 
 Here's an example:
 ``` c++ title="deleting-pointer-twice/deleting-pointer-twice.cpp"
@@ -104,7 +104,7 @@ As we can see in the figure above, we have "pointer1" and "pointer2" pointing to
 Dangling pointers is a sign of memory leak, however we can avoid dangling pointer memory leaks by implementing ``std::weak_ptr`` at opportunistic situations. More on ``std::weak_ptr`` later.
 
 ### Memory Leaks
-In the context of memory leaks, continuously creating a heap-allocated raw pointer without ever deleting the memory, is a form of stability memory leak. The memory keeps on growing without dellocating the resources effecting the the long-term usability.
+In the context of memory leaks, continuously creating a heap-allocated raw pointer without ever deleting the memory, is a form of stability memory leak. The memory keeps on growing without deallocating the resources, negatively affecting the long-term usability.
 
 Here's an example:
 ``` c++ title="memory-leak/memory-leak.cpp"
@@ -128,11 +128,11 @@ It's known that the program executes and finishes its process, the memory will b
 ::: 
 
 Now lets use [Cpp-Check](https://cppcheck.sourceforge.io/) -- a static analyzer -- to verify that a memory leak occurred.
-![memory-leak](../post-pictures/cpp-tips/smart-pointers/memory-leak.PNG 'Memory Leak Occured')
+![memory-leak](../post-pictures/cpp-tips/smart-pointers/memory-leak.PNG 'Memory Leak Occurred')
 
-As we can see, a memory leak occurred, however using smart pointers and help eliminate manual memory management and prevents memory leaks when the programmer forgets to use the ``delete`` keyword at important moments. In this case, ``delete`` wasn't used at all.
+As we can see, a memory leak occurred. However, using smart pointers and help eliminate manual memory management and prevents memory leaks when the programmer forgets to use the ``delete`` keyword at important moments. In this case, ``delete`` wasn't used at all.
 
-Smart pointers effectively help with memory leak issues. It's necessary for programs to have zero memory leaks. If memory isn't allocated and deallocated correctly, the program my crash due to the program's lack of available resources. Ultimately, affecting the reliability, performance, and stability of the program, and for embedded systems that may run for years without a reboot. (Wikipedia contributors, 2026)
+Smart pointers effectively help with memory leak issues. It's necessary for programs to have zero memory leaks. If memory isn't allocated and deallocated correctly, the program may crash due to the program's lack of available resources. Ultimately, affecting the reliability, performance, and stability of the program, and for embedded systems that may run for years without a reboot. (Wikipedia contributors, 2026)
 
 In an article by [Kellett](https://www.softwareverify.com/blog/the-nineteen-types-of-memory-leak/#type16), there are 19 common memory leaks in C++. Kellett illustrates why and how they occur and a solution to fix them. Memory leaks are another topic related to smart pointers; however, we will take a look at some examples on the way, but only give some examples for purpose of this article. For more information on specific memory leaks, refer to Kellett or other references. (Kellett, 2025)
 
@@ -149,7 +149,7 @@ Unique pointer is the ``c++11``'s revised definition of a smart pointer, which h
 // pointer initialization
 unique_ptr<SomeType> u;
 
-// not preffered because doesn't implement exception safety
+// not prefferred because doesn't implement exception safety
 unique_ptr<SomeType> u(new <SomeType>);
 unique_ptr<int> u(new int{1}); // example
 
@@ -292,7 +292,7 @@ int main() {
 ### Weak Pointer (``std::weak_ptr``)
 Weak pointers can be thought as similar to a ``std::shared_ptr``, however there isn't a strong reference (has ownership) but a weak reference (doesn't have any ownership) to the memory address. What this means it's a non-owning pointer that doesn't increase the ``std::shared_ptr`` reference count.
 
-Another use case of ``std::weak_ptr`` is to prevent cyclical dependencies. Let's say that object1 references object2 and object2 references object1. Let's say that object1 released its memory, so object2's reference is invalid and will reference a ``nullptr``. Manipulating object2 will make the program crash. 
+Another use case of ``std::weak_ptr`` is to prevent cyclical dependencies. For example, suppose that object1 references object2, and object2 references object1. Let's say that object1 released its memory, so object2's reference is invalid and will reference a ``nullptr``. Manipulating object2 will make the program crash. 
 
 However, using ``std::weak_ptr`` can eliminate this issue. By using ``std::weak_ptr``'s member function ``lock()`` and ``expired()``, we can check if a reference's memory has been released, and if it's been released, don't do anything.
 
@@ -383,12 +383,12 @@ As seen in the diagram below, follow the strong pointer (black arrow) until it r
 
 ![cyclical-dependency-problem](../post-diagrams/cpp-tips/smart-pointers/cyclical-dependency-problem.png 'Cyclical Dependency Problem')
 
-However in the solution case -- see the diagram below -- using a weak pointer breaks the cycle. Think of it that the red "weak" pointer is imaginary to the system, but you the programmer knows it's there. When you start at husband object, it stops at the wife object breaking the cycle.
+However in the solution case, -- see the diagram below -- using a weak pointer breaks the cycle. Think of it that the red "weak" pointer is imaginary to the system, but you the programmer knows it's there. When you start at husband object, it stops at the wife object breaking the cycle.
 
 ![cyclical-dependency-solved](../post-diagrams/cpp-tips/smart-pointers/cyclical-dependency-solved.png 'Cyclical Dependency Solved -- Red Arrow Means "Weak" Pointer is Imaginary to the System')
 
 #### Cyclical Dependency Problem Example
-Illustrating strong pointers causes cyclical dependency.
+This example illustrates strong pointers causes cyclical dependency.
 
 ``` c++ title="weak-pointer/cyclical-dependency-problem.cpp"
 #include <memory>
@@ -478,7 +478,7 @@ int main() {
 ```
 
 ### Auto Pointer (``std::auto_ptr``)
-Don't use auto_ptr, it was removed and depreciated from C++, because it's known to lead to errors. Seriously don't use it. However... there are some cases to use ``std::auto_ptr`` when working with C++ prior to ``c++11``, but this topic is out of scope in this article. If you use it, beware of your safety and sanity.
+Don't use auto_ptr, it was removed and deprecated from C++, because it's known to lead to errors. Seriously don't use it. However... there are some cases to use ``std::auto_ptr`` when working with C++ prior to ``c++11``, but this topic is out of scope in this article. If you use it, beware of your safety and sanity.
 
 ## Summary
 Smart pointers allow and prevent the following issues:
@@ -489,7 +489,7 @@ Smart pointers allow and prevent the following issues:
 * eliminates cyclical dependencies
 * promotes code safety
 
-Smart pointers are a wrapper around raw pointers, which comes with other specific member function to help with development. Always lean towards using smart pointers instead of raw pointer. Smart pointers give you better control and prevents common errors in your codebase!
+Smart pointers are a wrapper around raw pointers that provide additional member functions to simplify memory management. Always favor smart pointers over raw pointers when managing dynamically allocated resources. Smart pointers provide better ownership management and help prevents common programming errors in your codebase!
 
 ### Smart Pointer Summary -- Table (UncomplicatingTech, 2025)
 The following table helps with the overall summary of smart pointers. Ownership and count reference should be stressed here for some key characteristics for smart pointers.
