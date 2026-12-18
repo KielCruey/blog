@@ -2,7 +2,7 @@
 title: 'Setting Up and Running CMake'
 published: 2025-12-24
 draft: false
-description: 'Setting up your system for CMake development, installing a package manager, and creating a simple executable.'
+description: 'CMake Series: Setting up your system for CMake development, installing a package manager, and creating a simple executable.'
 series: 'CMake Tutorial'
 tags: ['cmake', 'chocolatey', 'homebrew']
 ---
