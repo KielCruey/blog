@@ -143,7 +143,7 @@ But in terms of C++ mutexes, unlocking is a terminology equivalent to releasing 
 Remember, calling lock twice before unlocking, puts the program in an undefined state or a deadlock.
 However if try_lock is "True", then the mutex <u>automatically</u> gets locked.
 
-```c++ title="libraries/atomic/main.cpp"
+```c++ title="libraries/mutex/main.cpp"
 #include <mutex>
 #include <thread>
 #include <iostream>
@@ -299,7 +299,7 @@ For the following programs, we will show the issues in code, and how to solve th
 In this example, the counters should increment to 2 million.
 However, because of the lack of critical section protection, the value will won't necessarily be the predicted 2 million.
 
-```c++ title="problems-with-concurrency/problems/main.cpp"
+```c++ title="problems-with-concurrency/problems/critical-section/main.cpp"
 #include <thread>
 #include <iostream>
 
@@ -347,7 +347,7 @@ To solve this problem, we have three potential solutions:
 In this example, the counter primitive is protected by the atomic library. 
 This is the simplest solution by only protecting the critical section of the read-modify-write (RMW) operation through atomicity.
 
-```c++ title="problems-with-concurrency/solutions/solved-atomic/main.cpp"
+```c++ title="problems-with-concurrency/solutions/critial-section/solved-atomics/main.cpp"
 #include <atomic>
 #include <thread>
 #include <iostream>
@@ -382,7 +382,7 @@ In this example, the "counter" primitive is protected by a mutex.
 The locking and unlocking of a mutex can protect a bigger scope of code.
 Using a mutex is quite of an overkill in this example, however, it illustrates direct usage how mutexes manages the critical section of code similar to an std::atomic.
 
-```c++ title="problems-with-concurrency/solutions/solved-standard/main.cpp"
+```c++ title="problems-with-concurrency/solutions/critical-section/solved-mutex/main.cpp"
 #include <thread>
 #include <mutex>
 #include <iostream>
@@ -420,7 +420,7 @@ In this example, instead of manually calling mutex's unlock/lock functions, we w
 A lock guard uses [resource acquisition is initialization](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization) (RAII) c++ idiom to manage the locking an unlocking automatically.
 Fundamentally, lock guards support safer concurrency mechanism (via automatic locking and unlocking) and prevents deadlocking.
 
-```c++ title="problems-with-concurrency/solutions/solved-lock-guard/main.cpp"
+```c++ title="problems-with-concurrency/solutions/critical-section/solved-lock-guard/main.cpp"
 #include <thread>
 #include <mutex>
 #include <iostream>
@@ -447,6 +447,7 @@ int main() {
 	return 0;
 }
 ```
+
 ![Problems with Concurrency](../post-pictures/cpp-concurrency/Introduction/solution.png 'Correct Solution') 
 
 ## Problem #2 -- Deadlock
