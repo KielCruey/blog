@@ -17,12 +17,12 @@ My career interests are:
 
 My technical interest are:
 * software architecture
+* concurrency/multithreading
 * c++ templates
 * digital signal processing (dsp)
-* multithreading
-* build systems
-* linux
 * object-oriented design and analysis
+* build systems (CMake)
+* linux
 
 ## Contact Me
-If inquires about an official résumé, click the mail icon at the bottom to email me directly.
+If inquiring about an official résumé, click the mail icon at the bottom to email me directly.
